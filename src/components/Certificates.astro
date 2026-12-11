@@ -1,0 +1,167 @@
+---
+import { portfolio } from '../data/portfolio';
+---
+
+<section id="certificates" class="section certificates-section" aria-labelledby="certificates-title">
+  <div class="container">
+    <div class="certificates-heading">
+      <div data-reveal>
+        <p class="eyebrow">Learning &amp; recognition</p>
+        <h2 id="certificates-title" class="section-heading">Certificates</h2>
+      </div>
+      <p class="section-intro">Certificate details are placeholders and should be replaced with verified information.</p>
+    </div>
+
+    {portfolio.certificates.length > 0 ? (
+      <ul class="certificate-list">
+        {portfolio.certificates.map((certificate, index) => (
+          <li class="certificate-item" data-reveal>
+            <div class="certificate-image">
+              <img
+                src={certificate.image}
+                alt={certificate.imageAlt}
+                width="420"
+                height="300"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="certificate-copy">
+              <p class="certificate-number">{String(index + 1).padStart(2, '0')}</p>
+              <div>
+                <h3>{certificate.title}</h3>
+                <p class="certificate-organization">{certificate.organization}</p>
+              </div>
+              <p class="certificate-date">{certificate.date}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="certificates-empty">Certificate details have not been added yet.</p>
+    )}
+  </div>
+</section>
+
+<style>
+  .certificates-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .certificates-heading .section-heading {
+    margin-bottom: 0;
+  }
+
+  .certificates-heading .section-intro {
+    max-width: 28rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .certificate-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .certificate-item {
+    min-width: 0;
+  }
+
+  .certificate-item:nth-child(3n + 2) {
+    --reveal-delay: var(--motion-stagger);
+  }
+
+  .certificate-item:nth-child(3n) {
+    --reveal-delay: calc(var(--motion-stagger) + var(--motion-stagger));
+  }
+
+  .certificate-copy h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .certificate-image {
+    width: 100%;
+    aspect-ratio: 1.4;
+    overflow: hidden;
+  }
+
+  .certificate-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--motion-standard) var(--motion-easing);
+  }
+
+  .certificate-item:hover .certificate-image img {
+    transform: scale(1.02);
+  }
+
+  .certificate-copy {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.25rem 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .certificate-number,
+  .certificate-date {
+    margin: 0;
+    color: var(--color-primary-readable);
+    font-size: 0.72rem;
+    font-weight: 650;
+  }
+
+  .certificate-number {
+    grid-row: 1 / span 2;
+  }
+
+  .certificate-copy h3 {
+    margin-bottom: 0.35rem;
+    font-size: clamp(1.25rem, 1.8vw, 1.8rem);
+  }
+
+  .certificate-organization {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+  }
+
+  .certificate-date {
+    grid-column: 2;
+    margin-top: 0.45rem;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 960px) {
+    .certificate-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .certificates-heading {
+      display: block;
+    }
+
+    .certificates-heading .section-intro {
+      margin-top: 1.25rem;
+    }
+
+    .certificate-list {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .certificate-image {
+      max-height: 17rem;
+    }
+  }
+</style>

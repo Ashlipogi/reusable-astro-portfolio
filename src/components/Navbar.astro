@@ -1,0 +1,358 @@
+---
+import { portfolio } from '../data/portfolio';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label={`${portfolio.name}, home`}>
+      <span class="brand-mark" aria-hidden="true">{portfolio.brandMark}</span>
+      <span class="brand-name">{portfolio.name}</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-navigation"
+      aria-label="Open navigation menu"
+    >
+      <span class="menu-toggle-text">Menu</span>
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+      <ul class="nav-list">
+        {portfolio.navigation.map((item) => {
+          const isContact = item.href === '#contact';
+          return (
+            <li class={isContact ? 'nav-contact-item' : undefined}>
+              <a
+                class={isContact ? 'nav-contact' : 'nav-link'}
+                href={item.href}
+                data-nav-target={item.href.slice(1)}
+                aria-current={item.href === '#home' ? 'location' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { initializeNavigation } from "../scripts/navigation";
+
+  initializeNavigation();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    z-index: 50;
+    top: 0;
+    border-bottom: 1px solid var(--color-rule-subtle);
+    background: var(--color-background);
+    box-shadow: 0 6px 18px rgb(48 41 35 / 0%);
+    transition: box-shadow var(--motion-standard) var(--motion-easing);
+  }
+
+  .site-header.header-is-scrolled {
+    box-shadow: 0 6px 18px rgb(48 41 35 / 5%);
+  }
+
+  .header-inner {
+    position: relative;
+    display: flex;
+    min-height: 5.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: grid;
+    width: 2.25rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary-readable);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-name {
+    font-family: var(--font-body);
+    font-size: 1.08rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 1.7vw, 1.8rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-link,
+  .nav-contact {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      color var(--motion-fast) var(--motion-easing),
+      background-color var(--motion-fast) var(--motion-easing),
+      border-color var(--motion-fast) var(--motion-easing),
+      transform var(--motion-fast) var(--motion-easing);
+  }
+
+  .nav-link {
+    min-height: 2.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0.25rem;
+    left: 0;
+    height: 1px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--color-primary-readable);
+    content: '';
+    transition: transform var(--motion-fast) var(--motion-easing);
+  }
+
+  .nav-link[aria-current='location'] {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .nav-link[aria-current='location']::after {
+    transform: scaleX(1);
+  }
+
+  .nav-contact {
+    min-height: 2.75rem;
+    justify-content: center;
+    padding-inline: 1rem;
+    border: 1px solid var(--color-text);
+    border-radius: 0;
+    background: var(--color-text);
+    color: var(--color-background);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+      color: var(--color-text);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .nav-contact:hover {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+      color: var(--color-white);
+    }
+  }
+
+  .nav-contact:active {
+    transform: translateY(1px);
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--color-rule);
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle-text {
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .menu-icon {
+    display: flex;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .menu-icon span {
+    width: 20px;
+    height: 2px;
+    flex: 0 0 2px;
+    background: currentColor;
+    transition:
+      opacity var(--motion-fast) var(--motion-easing),
+      transform var(--motion-fast) var(--motion-easing);
+  }
+
+  .menu-is-open .menu-icon span:first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-is-open .menu-icon span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-is-open .menu-icon span:last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (max-width: 960px) {
+    .header-inner {
+      min-height: 4.25rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      width: 2.75rem;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    .menu-toggle-text {
+      display: none;
+    }
+
+    .site-nav {
+      position: absolute;
+      top: 100%;
+      right: calc(-1 * var(--page-gutter));
+      left: calc(-1 * var(--page-gutter));
+      display: grid;
+      grid-template-rows: 0fr;
+      padding: 0 var(--page-gutter);
+      overflow: hidden;
+      visibility: hidden;
+      border-bottom: 1px solid var(--color-rule);
+      border-bottom-color: transparent;
+      background: var(--color-background);
+      opacity: 1;
+      transition:
+        grid-template-rows var(--motion-standard) var(--motion-easing),
+        padding-block var(--motion-standard) var(--motion-easing),
+        border-bottom-color var(--motion-standard) var(--motion-easing),
+        visibility 0s linear var(--motion-standard);
+    }
+
+    .menu-is-open .site-nav {
+      grid-template-rows: 1fr;
+      padding-block: 0 1.25rem;
+      visibility: visible;
+      border-bottom-color: var(--color-rule);
+      transition-delay: 0s;
+    }
+
+    .nav-list {
+      width: min(100%, var(--content-width));
+      min-height: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      margin-inline: auto;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-0.4rem);
+      transition:
+        opacity var(--motion-standard) var(--motion-easing),
+        transform var(--motion-standard) var(--motion-easing);
+    }
+
+    .menu-is-open .nav-list {
+      opacity: 1;
+      transform: none;
+    }
+
+    .nav-link,
+    .nav-contact {
+      width: 100%;
+      min-height: 48px;
+      padding: 14px 16px;
+      border-radius: 0;
+      font-size: 1rem;
+    }
+
+    .nav-link {
+      display: flex;
+      background: transparent;
+      color: var(--color-text-secondary);
+    }
+
+    .nav-link::after {
+      display: none;
+    }
+
+    .nav-link[aria-current='location'] {
+      background: var(--color-nav-active);
+      color: var(--color-text);
+      font-weight: 600;
+    }
+
+    .nav-contact-item {
+      margin-top: 10px;
+    }
+
+    .nav-contact {
+      display: flex;
+      font-weight: 650;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .nav-link:hover {
+        background: var(--color-background-secondary);
+        color: var(--color-text);
+      }
+    }
+  }
+
+  @media (max-width: 640px) {
+    .header-inner {
+      min-height: 4rem;
+    }
+
+    .brand-name {
+      font-size: 1rem;
+    }
+  }
+</style>

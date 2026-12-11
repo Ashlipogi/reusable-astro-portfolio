@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Project detail placeholder</title>
+  <desc id="desc">A replaceable interface detail view with a warm editorial layout.</desc>
+  <rect width="1200" height="760" fill="#D6C5B2"/>
+  <rect x="74" y="52" width="1052" height="656" rx="3" fill="#F8F5EF"/>
+  <rect x="74" y="52" width="1052" height="56" fill="#302923"/>
+  <circle cx="108" cy="80" r="6" fill="#D6C5B2"/><circle cx="132" cy="80" r="6" fill="#D6C5B2"/><circle cx="156" cy="80" r="6" fill="#D6C5B2"/>
+  <rect x="124" y="146" width="252" height="10" fill="#8C715B"/>
+  <rect x="124" y="182" width="408" height="34" fill="#302923"/>
+  <rect x="124" y="230" width="356" height="34" fill="#302923"/>
+  <rect x="124" y="298" width="405" height="12" fill="#756B62"/>
+  <rect x="124" y="322" width="374" height="12" fill="#756B62"/>
+  <rect x="124" y="346" width="320" height="12" fill="#756B62"/>
+  <rect x="124" y="404" width="414" height="205" fill="#EDE5D8"/>
+  <rect x="566" y="146" width="512" height="463" fill="#EDE5D8"/>
+  <rect x="604" y="184" width="436" height="204" fill="#C5A78B"/>
+  <circle cx="824" cy="282" r="70" fill="#D6C5B2"/>
+  <path d="M712 388c14-71 51-113 112-113s98 42 112 113H712Z" fill="#8C715B"/>
+  <rect x="604" y="420" width="292" height="12" fill="#756B62"/>
+  <rect x="604" y="444" width="382" height="12" fill="#756B62"/>
+  <rect x="604" y="468" width="344" height="12" fill="#756B62"/>
+  <rect x="124" y="644" width="952" height="1" fill="#D6CBBd"/>
+</svg>

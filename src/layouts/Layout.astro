@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { portfolio } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${portfolio.name} — ${portfolio.title} Portfolio`,
+  description = portfolio.description,
+} = Astro.props;
+
+const configuredSiteUrl = import.meta.env.PUBLIC_SITE_URL?.trim();
+let canonicalUrl: string | undefined;
+let socialImageUrl: string | undefined;
+
+if (configuredSiteUrl) {
+  try {
+    const siteUrl = new URL(configuredSiteUrl);
+    if (siteUrl.protocol === 'https:' && siteUrl.hostname !== 'localhost') {
+      canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+      socialImageUrl = new URL(portfolio.socialImage, siteUrl).href;
+    }
+  } catch {
+    // Leave canonical and absolute social URLs unset until a valid site URL is configured.
+  }
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="author" content={portfolio.name} />
+    <meta name="theme-color" content="#F8F5EF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={portfolio.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+    {socialImageUrl && <meta property="og:image:alt" content={portfolio.profileImageAlt} />}
+    {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
+    {socialImageUrl && <meta name="twitter:image:alt" content={portfolio.profileImageAlt} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link
+      rel="preload"
+      href="/fonts/Switzer_Complete/Fonts/WEB/fonts/Switzer-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/fonts/Boska_Complete/Fonts/WEB/fonts/Boska-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <slot />
+    <script>
+      import { initializeRevealAnimations } from '../scripts/animations';
+
+      initializeRevealAnimations();
+    </script>
+  </body>
+</html>

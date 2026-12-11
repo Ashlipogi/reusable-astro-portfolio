@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Project image placeholder one</title>
+  <desc id="desc">A warm editorial web page mockup used as a replaceable project preview.</desc>
+  <rect width="1200" height="760" fill="#E6D9C8"/>
+  <rect x="70" y="54" width="1060" height="652" fill="#F8F5EF"/>
+  <rect x="70" y="54" width="1060" height="54" fill="#302923"/>
+  <circle cx="101" cy="81" r="6" fill="#D6C5B2"/><circle cx="124" cy="81" r="6" fill="#D6C5B2"/><circle cx="147" cy="81" r="6" fill="#D6C5B2"/>
+  <rect x="110" y="142" width="980" height="486" fill="#EDE5D8"/>
+  <rect x="160" y="190" width="270" height="10" fill="#8C715B"/>
+  <rect x="160" y="232" width="440" height="34" fill="#302923"/>
+  <rect x="160" y="280" width="390" height="34" fill="#302923"/>
+  <rect x="160" y="350" width="300" height="12" fill="#756B62"/>
+  <rect x="160" y="376" width="245" height="12" fill="#756B62"/>
+  <rect x="160" y="430" width="150" height="42" fill="#8C715B"/>
+  <path d="M735 555c36-130 81-226 175-281 41 31 78 74 111 128v226H735v-73Z" fill="#C5A78B"/>
+  <circle cx="900" cy="273" r="80" fill="#D6C5B2"/>
+  <path d="M790 628c16-108 52-171 110-171s93 63 109 171H790Z" fill="#8C715B"/>
+</svg>

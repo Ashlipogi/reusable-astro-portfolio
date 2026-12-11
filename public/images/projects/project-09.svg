@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder project preview nine</title>
+  <desc id="desc">A warm portfolio page interface preview with a large image and editorial title.</desc>
+  <rect width="1200" height="750" fill="#EDE5D8"/>
+  <rect x="68" y="48" width="1064" height="654" fill="#F8F5EF"/>
+  <rect x="68" y="48" width="1064" height="50" fill="#F8F5EF"/>
+  <rect x="112" y="68" width="118" height="9" fill="#302923"/>
+  <rect x="876" y="68" width="56" height="9" fill="#756B62"/><rect x="952" y="68" width="56" height="9" fill="#756B62"/><rect x="1028" y="68" width="62" height="9" fill="#756B62"/>
+  <rect x="112" y="136" width="976" height="310" fill="#C5A78B"/>
+  <path d="M112 370c140-107 247-155 324-145 115 15 190 110 322 96 108-12 206-99 330-99v224H112V370Z" fill="#8C715B"/>
+  <circle cx="780" cy="224" r="54" fill="#EDE5D8"/>
+  <rect x="112" y="486" width="185" height="9" fill="#8C715B"/>
+  <rect x="112" y="520" width="480" height="42" fill="#302923"/><rect x="112" y="570" width="360" height="42" fill="#302923"/>
+  <rect x="750" y="522" width="300" height="10" fill="#756B62"/><rect x="750" y="548" width="284" height="10" fill="#756B62"/><rect x="750" y="574" width="251" height="10" fill="#756B62"/>
+</svg>

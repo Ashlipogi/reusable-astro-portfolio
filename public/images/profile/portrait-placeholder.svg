@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 900" role="img" aria-labelledby="title desc">
+  <title id="title">Portrait placeholder illustration</title>
+  <desc id="desc">A simple editorial illustration in warm neutral colors, intended to be replaced with a portrait.</desc>
+  <rect width="740" height="900" fill="#C5A78B"/>
+  <path d="M133 844V471c0-168 106-287 237-287s237 119 237 287v373H133Z" fill="#8C715B"/>
+  <path d="M246 350c0-94 54-159 125-159s125 65 125 159v108c0 91-57 157-125 157s-125-66-125-157V350Z" fill="#C89676"/>
+  <path d="M235 378c-18-145 40-231 137-231 104 0 152 88 134 224-26-14-49-40-61-70-39 38-113 63-210 69Z" fill="#302923"/>
+  <path d="M287 628c27 33 56 49 84 49s57-16 84-49l76 42 55 174H154l55-174 78-42Z" fill="#F8F5EF"/>
+  <path d="M326 442h20m68 0h20" stroke="#302923" stroke-linecap="round" stroke-width="8"/>
+  <path d="M349 530c18 13 38 13 56 0" fill="none" stroke="#805B4D" stroke-linecap="round" stroke-width="7"/>
+</svg>

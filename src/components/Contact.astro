@@ -1,0 +1,293 @@
+---
+import { portfolio } from '../data/portfolio';
+---
+
+<section id="contact" class="section contact-section" aria-labelledby="contact-title">
+  <div class="container contact-grid">
+    <div class="contact-copy" data-reveal>
+      <p class="eyebrow">Start a conversation</p>
+      <h2 id="contact-title" class="section-heading">Contact</h2>
+      <p class="contact-intro">{portfolio.contactIntroduction}</p>
+      <a class="contact-email" href={`mailto:${portfolio.email}`}>{portfolio.email}</a>
+      <ul class="contact-socials" aria-label="Social media links">
+        {portfolio.socialLinks.map((link) => (
+          <li><a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} (opens in a new tab)`}>{link.label}<span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </div>
+
+    <form id="contact-form" class="contact-form" method="post" action="#contact" data-reveal style="--reveal-delay: calc(var(--motion-stagger) + 20ms)">
+      <div class="form-row">
+        <label for="contact-name">Full Name</label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          placeholder="Enter your full name"
+          aria-describedby="form-status"
+          required
+          minlength="2"
+        />
+      </div>
+      <div class="form-row">
+        <label for="contact-email">Email Address</label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="Enter your email address"
+          aria-describedby="form-status"
+          required
+        />
+      </div>
+      <div class="form-row">
+        <label for="contact-subject">Subject</label>
+        <input
+          id="contact-subject"
+          name="subject"
+          type="text"
+          placeholder="Enter your subject"
+          aria-describedby="form-status"
+          required
+          minlength="2"
+        />
+      </div>
+      <div class="form-row">
+        <label for="contact-message">Message</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="5"
+          placeholder="Tell me about your inquiry..."
+          aria-describedby="form-status"
+          required
+          minlength="10"
+        ></textarea>
+      </div>
+      <div class="form-submit-row">
+        <button class="button" type="submit">Validate message <span aria-hidden="true">↗</span></button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="form-note">This front-end form validates your details but does not send or store messages.</p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const formStatus = document.querySelector<HTMLElement>('#form-status');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[aria-invalid="true"]').forEach((field) => {
+      field.removeAttribute('aria-invalid');
+    });
+
+    if (formStatus) {
+      formStatus.dataset.state = 'notice';
+      formStatus.textContent = 'Your details look complete, but this demo cannot send messages. Please use the email link above.';
+    }
+  });
+
+  form?.addEventListener('invalid', (event) => {
+    const field = event.target;
+    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+      field.setAttribute('aria-invalid', 'true');
+    }
+    if (formStatus) {
+      formStatus.dataset.state = 'error';
+      formStatus.textContent = 'Please check the highlighted fields and enter a valid email address.';
+    }
+  }, true);
+
+  form?.addEventListener('input', (event) => {
+    const field = event.target;
+    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+      field.removeAttribute('aria-invalid');
+    }
+    if (formStatus) {
+      formStatus.textContent = '';
+      formStatus.dataset.state = '';
+    }
+  });
+</script>
+
+<style>
+  .contact-section {
+    background: var(--color-background-secondary);
+    --color-text-secondary: var(--color-text-secondary-on-secondary);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(20rem, 1fr);
+    gap: clamp(3rem, 8vw, 8rem);
+  }
+
+  .contact-copy .section-heading {
+    margin-bottom: 1.25rem;
+  }
+
+  .contact-intro {
+    max-width: 26rem;
+    color: var(--color-text-secondary);
+  }
+
+  .contact-email {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: 1.1rem;
+    color: var(--color-primary-readable);
+    font-family: var(--font-body);
+    font-size: clamp(1.35rem, 2.3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-socials a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-text-secondary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-socials a:hover {
+    color: var(--color-text);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .form-row {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .form-row label {
+    font-size: 0.83rem;
+    font-weight: 650;
+  }
+
+  .form-row input,
+  .form-row textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--color-input-border);
+    border-radius: 0;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    transition:
+      border-color var(--motion-fast) var(--motion-easing),
+      background-color var(--motion-fast) var(--motion-easing);
+  }
+
+  .form-row textarea {
+    min-height: 10.5rem;
+    resize: vertical;
+  }
+
+  .form-row input::placeholder,
+  .form-row textarea::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+
+  .form-row input:focus-visible,
+  .form-row textarea:focus-visible {
+    border-color: var(--color-text);
+    background: #fffdfa;
+  }
+
+  .form-row input[aria-invalid='true'],
+  .form-row textarea[aria-invalid='true'] {
+    border-color: var(--color-error);
+  }
+
+  .form-status[data-state='error'] {
+    color: var(--color-error);
+  }
+
+  .contact-socials a span {
+    transition: transform var(--motion-fast) var(--motion-easing);
+  }
+
+  .contact-socials a:hover span {
+    transform: translate(2px, -2px);
+  }
+
+  .form-submit-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .form-status {
+    flex: 1 1 14rem;
+    min-height: 1.6em;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .form-note {
+    max-width: 34rem;
+    margin: -0.35rem 0 0;
+    color: var(--color-text-secondary);
+    font-size: 0.76rem;
+  }
+
+  @media (max-width: 960px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(18rem, 1fr);
+      gap: 3rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    .form-submit-row {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .form-status {
+      flex-basis: auto;
+    }
+    .contact-form .button {
+      width: 100%;
+    }
+  }
+</style>

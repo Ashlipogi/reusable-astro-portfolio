@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder project preview eight</title>
+  <desc id="desc">A visual identity layout preview with type and color samples.</desc>
+  <rect width="1200" height="750" fill="#D6C5B2"/>
+  <rect x="72" y="50" width="1056" height="650" fill="#F8F5EF"/>
+  <rect x="120" y="100" width="440" height="500" fill="#EDE5D8"/>
+  <circle cx="340" cy="350" r="142" fill="#8C715B"/>
+  <circle cx="340" cy="350" r="92" fill="#D6C5B2"/>
+  <path d="M340 208v284M198 350h284" stroke="#F8F5EF" stroke-width="3"/>
+  <rect x="630" y="128" width="174" height="10" fill="#756B62"/>
+  <rect x="630" y="174" width="420" height="52" fill="#302923"/><rect x="630" y="232" width="350" height="52" fill="#302923"/>
+  <rect x="630" y="324" width="380" height="10" fill="#756B62"/><rect x="630" y="350" width="350" height="10" fill="#756B62"/>
+  <rect x="630" y="416" width="90" height="74" fill="#302923"/><rect x="738" y="416" width="90" height="74" fill="#8C715B"/><rect x="846" y="416" width="90" height="74" fill="#C5A78B"/><rect x="954" y="416" width="90" height="74" fill="#D6C5B2"/>
+  <rect x="630" y="526" width="118" height="38" fill="#302923"/><rect x="770" y="526" width="118" height="38" fill="#8C715B"/>
+</svg>

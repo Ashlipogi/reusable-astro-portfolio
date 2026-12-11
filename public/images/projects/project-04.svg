@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder project preview four</title>
+  <desc id="desc">An editorial website preview with a warm neutral palette.</desc>
+  <rect width="1200" height="750" fill="#D6C5B2"/>
+  <rect x="76" y="54" width="1048" height="642" fill="#F8F5EF"/>
+  <rect x="76" y="54" width="1048" height="48" fill="#302923"/>
+  <rect x="116" y="74" width="94" height="8" fill="#F8F5EF"/>
+  <rect x="884" y="74" width="54" height="8" fill="#D6C5B2"/><rect x="958" y="74" width="54" height="8" fill="#D6C5B2"/><rect x="1032" y="74" width="54" height="8" fill="#D6C5B2"/>
+  <rect x="128" y="148" width="420" height="12" fill="#8C715B"/>
+  <rect x="128" y="192" width="405" height="52" fill="#302923"/>
+  <rect x="128" y="252" width="340" height="52" fill="#302923"/>
+  <rect x="128" y="344" width="385" height="10" fill="#756B62"/><rect x="128" y="370" width="360" height="10" fill="#756B62"/><rect x="128" y="396" width="317" height="10" fill="#756B62"/>
+  <rect x="128" y="456" width="150" height="40" fill="#8C715B"/>
+  <rect x="630" y="148" width="420" height="470" fill="#C5A78B"/>
+  <path d="M630 489c116-118 207-179 274-179 48 0 97 39 146 111v197H630V489Z" fill="#8C715B"/>
+  <circle cx="836" cy="276" r="70" fill="#EDE5D8"/>
+</svg>
